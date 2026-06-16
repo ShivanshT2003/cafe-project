@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Froth Fiesta — Premium Coffee & Matcha</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F4F2EF;
+    --navy: #213E60;
+    --orange: #E68C3A;
+    --sky: #94B6EF;
+    --dark: #0f1e2e;
+    --text: #2a2a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 72px;
+    background: rgba(244,242,239,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(33,62,96,0.1);
+    transition: all 0.3s;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    cursor: pointer;
+  }
+
+  .logo span { color: var(--orange); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 36px;
+    align-items: center;
+  }
+
+  nav ul li a {
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+
+  nav ul li a:hover,
+  nav ul li a.active { color: var(--orange); }
+
+  .nav-cta {
+    background: var(--navy) !important;
+    color: var(--cream) !important;
+    padding: 10px 24px;
+    border-radius: 100px;
+    font-size: 13px !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--orange) !important; color: white !important; }
+
+  /* PAGES */
+  .page { display: none; padding-top: 72px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ===== HOME PAGE ===== */
+  .hero {
+    height: calc(100vh - 72px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--navy);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('assets/cafe.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.35;
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    color: white;
+    z-index: 2;
+    padding: 0 24px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 9vw, 110px);
+    font-weight: 900;
+    line-height: 0.92;
+    color: var(--cream);
+    margin-bottom: 28px;
+  }
+
+  .hero-title .accent { color: var(--orange); }
+  .hero-title .sky { color: var(--sky); }
+
+  .hero-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(244,242,239,0.75);
+    max-width: 460px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: white;
+    padding: 16px 36px;
+    border-radius: 100px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); background: #d47a28; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    padding: 15px 36px;
+    border-radius: 100px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border: 1.5px solid rgba(244,242,239,0.4);
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--cream); background: rgba(244,242,239,0.1); }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--orange);
+    overflow: hidden;
+    padding: 14px 0;
+    white-space: nowrap;
+  }
+
+  .marquee-inner {
+    display: inline-flex;
+    animation: marquee 18s linear infinite;
+    gap: 0;
+  }
+
+  .marquee-inner span {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: white;
+    padding: 0 32px;
+  }
+
+  .marquee-inner span.dot { color: rgba(255,255,255,0.5); padding: 0; }
+
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* GALLERY GRID */
+  .gallery-section {
+    padding: 96px 48px;
+    background: var(--cream);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .section-eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.05;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+    gap: 16px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .gallery-item {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+  }
+
+  .gallery-item:hover img { transform: scale(1.05); }
+
+  .gallery-item.tall { grid-row: span 2; }
+  .gallery-item.wide { grid-column: span 2; }
+
+  .gallery-item .label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 20px;
+    background: linear-gradient(transparent, rgba(15,30,46,0.8));
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .gallery-item:nth-child(1) { height: 280px; }
+  .gallery-item:nth-child(2) { height: 560px; }
+  .gallery-item:nth-child(3) { height: 280px; }
+  .gallery-item:nth-child(4) { height: 280px; }
+  .gallery-item:nth-child(5) { height: 280px; }
+  .gallery-item:nth-child(6) { height: 280px; }
+
+  /* FEATURE STRIP */
+  .feature-strip {
+    background: var(--navy);
+    padding: 80px 48px;
+  }
+
+  .feature-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    text-align: center;
+  }
+
+  .feature-item .icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+
+  .feature-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+
+  .feature-item p {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: rgba(244,242,239,0.6);
+    line-height: 1.7;
+  }
+
+  /* FULL BLEED SECTION */
+  .fullbleed {
+    height: 600px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .fullbleed-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('assets/cafe.png');
+    background-size: cover;
+    background-position: center 30%;
+  }
+
+  .fullbleed-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(33,62,96,0.92) 40%, transparent);
+  }
+
+  .fullbleed-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 96px;
+    max-width: 600px;
+    color: white;
+  }
+
+  .fullbleed-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    color: var(--cream);
+  }
+
+  .fullbleed-content h2 em { font-style: normal; color: var(--orange); }
+
+  .fullbleed-content p {
+    font-size: 16px;
+    color: rgba(244,242,239,0.75);
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+
+  /* ===== SHOP PAGE ===== */
+  .shop-hero {
+    background: var(--navy);
+    padding: 80px 48px 60px;
+    text-align: center;
+  }
+
+  .shop-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .shop-hero h1 span { color: var(--orange); }
+
+  .shop-hero p {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: rgba(244,242,239,0.65);
+    margin-top: 16px;
+  }
+
+  .shop-body {
+    padding: 80px 48px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .shop-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 100px;
+    border: 1.5px solid var(--navy);
+    background: transparent;
+    color: var(--navy);
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+
+  .filter-btn.active,
+  .filter-btn:hover {
+    background: var(--navy);
+    color: var(--cream);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 48px rgba(33,62,96,0.15);
+  }
+
+  .product-img {
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+
+  .product-card:hover .product-img img { transform: scale(1.06); }
+
+  .product-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--orange);
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+  }
+
+  .product-info {
+    padding: 20px 24px 24px;
+  }
+
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .product-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #888;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-price {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .product-price span {
+    font-size: 13px;
+    font-weight: 400;
+    color: #aaa;
+  }
+
+  .add-btn {
+    background: var(--navy);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .add-btn:hover { background: var(--orange); transform: scale(1.1); }
+
+  /* Cart Toast */
+  .cart-toast {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--navy);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: all 0.3s;
+    pointer-events: none;
+  }
+
+  .cart-toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ===== ABOUT PAGE ===== */
+  .about-hero {
+    background: var(--cream);
+    padding: 100px 48px 0;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-hero-text .tag {
+    display: inline-block;
+    background: var(--sky);
+    color: var(--navy);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .about-hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 6vw, 72px);
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.02;
+    margin-bottom: 24px;
+  }
+
+  .about-hero-text h1 em { font-style: normal; color: var(--orange); }
+
+  .about-hero-text p {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .about-hero-img {
+    position: relative;
+  }
+
+  .about-hero-img img {
+    width: 100%;
+    border-radius: 32px;
+    display: block;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+  }
+
+  .about-hero-img .float-badge {
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    background: var(--orange);
+    color: white;
+    padding: 24px 28px;
+    border-radius: 20px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .float-badge .num {
+    font-size: 40px;
+    font-weight: 900;
+    display: block;
+    line-height: 1;
+  }
+
+  .float-badge .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    opacity: 0.85;
+    margin-top: 4px;
+  }
+
+  /* FOUNDERS */
+  .founders-section {
+    padding: 120px 48px;
+    background: var(--navy);
+    margin-top: 80px;
+  }
+
+  .founders-section .section-title { color: var(--cream); }
+
+  .founders-grid {
+    max-width: 1000px;
+    margin: 60px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+
+  .founder-card {
+    background: rgba(148,182,239,0.1);
+    border: 1px solid rgba(148,182,239,0.2);
+    border-radius: 28px;
+    padding: 48px 40px;
+    text-align: center;
+    transition: transform 0.3s, background 0.3s;
+  }
+
+  .founder-card:hover {
+    transform: translateY(-6px);
+    background: rgba(148,182,239,0.15);
+  }
+
+  .founder-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+  }
+
+  .founder-card:nth-child(1) .founder-avatar {
+    background: var(--orange);
+    color: white;
+  }
+
+  .founder-card:nth-child(2) .founder-avatar {
+    background: var(--sky);
+    color: var(--navy);
+  }
+
+  .founder-role {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 10px;
+  }
+
+  .founder-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+
+  .founder-bio {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: rgba(244,242,239,0.6);
+    line-height: 1.75;
+  }
+
+  /* SPECIALTIES */
+  .specialties-section {
+    padding: 100px 48px;
+    background: var(--cream);
+  }
+
+  .spec-grid {
+    max-width: 1200px;
+    margin: 60px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .spec-card {
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    height: 360px;
+    cursor: pointer;
+  }
+
+  .spec-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+
+  .spec-card:hover img { transform: scale(1.06); }
+
+  .spec-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 30%, rgba(15,30,46,0.85));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 32px;
+  }
+
+  .spec-tag {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+
+  .spec-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: white;
+  }
+
+  /* ===== CONTACT PAGE ===== */
+  .contact-page {
+    min-height: 100vh;
+    background: var(--cream);
+  }
+
+  .contact-header {
+    background: var(--navy);
+    padding: 80px 48px;
+    text-align: center;
+  }
+
+  .contact-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .contact-header h1 span { color: var(--sky); }
+
+  .contact-header p {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: rgba(244,242,239,0.6);
+  }
+
+  .contact-body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.1;
+    margin-bottom: 32px;
+  }
+
+  .contact-info h2 em { font-style: normal; color: var(--orange); }
+
+  .contact-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .contact-card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .contact-card:hover {
+    transform: translateX(6px);
+    box-shadow: 0 8px 24px rgba(33,62,96,0.1);
+  }
+
+  .contact-card .icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .icon-email { background: rgba(230,140,58,0.15); }
+  .icon-ig { background: rgba(148,182,239,0.2); }
+  .icon-loc { background: rgba(33,62,96,0.1); }
+
+  .contact-card .info .label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 4px;
+  }
+
+  .contact-card .info .value {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  /* FORM */
+  .contact-form {
+    background: white;
+    border-radius: 28px;
+    padding: 48px;
+  }
+
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 32px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid #e5e5e5;
+    border-radius: 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--navy);
+  }
+
+  .form-group textarea { height: 140px; resize: none; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    margin-top: 8px;
+  }
+
+  .form-submit:hover { background: var(--orange); transform: translateY(-2px); }
+
+  /* MAP BLOCK */
+  .map-block {
+    max-width: 1200px;
+    margin: 0 auto 80px;
+    padding: 0 48px;
+  }
+
+  .map-placeholder {
+    background: var(--navy);
+    border-radius: 28px;
+    padding: 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    text-align: center;
+  }
+
+  .map-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .map-stat .label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(244,242,239,0.6);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 60px 48px 32px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-brand .logo { color: var(--cream); margin-bottom: 16px; display: block; font-size: 24px; }
+
+  .footer-brand p {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li {
+    margin-bottom: 12px;
+  }
+
+  .footer-col ul li a {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: var(--orange); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-bottom p {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .social-links { display: flex; gap: 16px; }
+
+  .social-links a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    transition: all 0.2s;
+  }
+
+  .social-links a:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+  }
+
+  /* SUCCESS MSG */
+  .success-msg {
+    display: none;
+    background: rgba(33,62,96,0.08);
+    border: 1.5px solid var(--navy);
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  .success-msg.show { display: block; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-hero { grid-template-columns: 1fr; padding: 60px 24px 0; }
+    .founders-grid { grid-template-columns: 1fr; }
+    .spec-grid { grid-template-columns: 1fr; }
+    .contact-body { grid-template-columns: 1fr; padding: 60px 24px; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .map-placeholder { grid-template-columns: 1fr; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .fullbleed-content { padding: 0 32px; }
+    .shop-body { padding: 60px 24px; }
+    .gallery-section { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="logo" onclick="showPage('home')">Froth<span>Fiesta</span></div>
+  <ul>
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="showPage('shop')" id="nav-shop">Shop</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- CART TOAST -->
+<div class="cart-toast" id="cart-toast">✓ Added to cart</div>
+
+<!-- ========== HOME PAGE ========== -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Premium Coffee & Matcha</div>
+      <h1 class="hero-title">
+        Every sip<br>tells a <span class="accent">story</span><br><span class="sky">worth savoring</span>
+      </h1>
+      <p class="hero-sub">Handcrafted blends. Ethically sourced. Brewed with intention for people who take their morning seriously.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('shop')">Shop Now</button>
+        <button class="btn-outline" onclick="showPage('about')">Our Story</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-inner">
+      <span>Iced Latte</span><span class="dot">✦</span>
+      <span>Cold Brew</span><span class="dot">✦</span>
+      <span>Matcha Latte</span><span class="dot">✦</span>
+      <span>Espresso Shots</span><span class="dot">✦</span>
+      <span>Affogato</span><span class="dot">✦</span>
+      <span>Single Origin</span><span class="dot">✦</span>
+      <span>Small Batch Roasts</span><span class="dot">✦</span>
+      <span>Iced Latte</span><span class="dot">✦</span>
+      <span>Cold Brew</span><span class="dot">✦</span>
+      <span>Matcha Latte</span><span class="dot">✦</span>
+      <span>Espresso Shots</span><span class="dot">✦</span>
+      <span>Affogato</span><span class="dot">✦</span>
+      <span>Single Origin</span><span class="dot">✦</span>
+      <span>Small Batch Roasts</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- Gallery -->
+  <section class="gallery-section">
+    <div class="section-header">
+      <div class="section-eyebrow">Our Craft</div>
+      <h2 class="section-title">Poured with<br>precision & love</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" style="height:280px;">
+        <img src="assets\latte.png" alt="Iced Latte">
+        <div class="label">Iced Latte</div>
+      </div>
+      <div class="gallery-item tall" style="height:100%;grid-row:span 2;">
+        <img src="assets\espresso.png" alt="Espresso Pull" style="height:576px;">
+        <div class="label">The Perfect Pull</div>
+      </div>
+      <div class="gallery-item" style="height:280px;">
+        <img src="assets\matcha.png" alt="Matcha Latte">
+        <div class="label">Iced Matcha</div>
+      </div>
+      <div class="gallery-item" style="height:280px;">
+        <img src="assets\cappuccino.png" alt="Latte Art">
+        <div class="label">Latte Art</div>
+      </div>
+      <div class="gallery-item" style="height:280px;">
+        <img src="assets\cold brew.png" alt="Cold Brew">
+        <div class="label">Cold Brew Orange</div>
+      </div>
+      <div class="gallery-item" style="height:280px;">
+        <img src="assets\affogato.png" alt="Affogato">
+        <div class="label">Affogato</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Strip -->
+  <section class="feature-strip">
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="icon">🫘</div>
+        <h3>Single Origin Beans</h3>
+        <p>Traced back to their farm. Every batch sourced ethically with full transparency on origin and processing method.</p>
+      </div>
+      <div class="feature-item">
+        <div class="icon">🌿</div>
+        <h3>Coffee & Matcha</h3>
+        <p>Two worlds, one brand. Our ceremonial-grade matcha sits alongside our specialty coffee blends for every kind of craving.</p>
+      </div>
+      <div class="feature-item">
+        <div class="icon">📦</div>
+        <h3>Freshly Roasted</h3>
+        <p>Roasted in small batches and shipped within days. Peak freshness, every time it arrives at your door.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Bleed CTA -->
+  <section class="fullbleed">
+    <div class="fullbleed-bg"></div>
+    <div class="fullbleed-overlay"></div>
+    <div class="fullbleed-content">
+      <h2>Coffee that <em>actually</em> gets you going</h2>
+      <p>Explore our range of carefully curated blends — from bold espresso roasts to smooth cold brew concentrates and vibrant matcha.</p>
+      <button class="btn-primary" onclick="showPage('shop')">Explore the Shop →</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">Froth<span style="color:var(--orange)">Fiesta</span></span>
+        <p>Premium coffee and matcha for people who take their cup seriously. Roasted with care, shipped with love.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('shop')">Shop</a></li>
+          <li><a onclick="showPage('about')">About</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="mailto:frothfiesta@gmail.com">frothfiesta@gmail.com</a></li>
+          <li><a href="https://www.instagram.com" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 FrothFiesta. All rights reserved.</p>
+      <div class="social-links">
+        <a href="https://www.instagram.com" target="_blank" title="Instagram">ig</a>
+        <a href="mailto:frothfiesta@gmail.com" title="Email">✉</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ========== SHOP PAGE ========== -->
+<div class="page" id="page-shop">
+  <div class="shop-hero">
+    <h1>The <span>Fiesta</span><br>Collection</h1>
+    <p>Small batch roasts & ceremonial matcha — pick your perfect bag.</p>
+  </div>
+
+  <div class="shop-body">
+    <div class="shop-filters">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProducts('coffee', this)">Coffee</button>
+      <button class="filter-btn" onclick="filterProducts('matcha', this)">Matcha</button>
+      <button class="filter-btn" onclick="filterProducts('blend', this)">Blends</button>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+      <!-- Products injected by JS -->
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">Froth<span style="color:var(--orange)">Fiesta</span></span>
+        <p>Premium coffee and matcha for people who take their cup seriously.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('shop')">Shop</a></li>
+          <li><a onclick="showPage('about')">About</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="mailto:frothfiesta@gmail.com">frothfiesta@gmail.com</a></li>
+          <li><a href="https://www.instagram.com" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 FrothFiesta. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ========== ABOUT PAGE ========== -->
+<div class="page" id="page-about">
+
+  <div style="max-width:1400px;margin:0 auto;">
+    <div class="about-hero">
+      <div class="about-hero-text">
+        <div class="tag">Est. 2024</div>
+        <h1>Born from a love of <em>seriously good</em> coffee</h1>
+        <p>FrothFiesta started as a simple obsession — the belief that your daily cup deserves more than mediocre beans and rushed brewing. We set out to change that.</p>
+        <p>From sourcing single-origin beans to perfecting ceremonial-grade matcha blends, every product we offer is a labour of love — crafted for the curious, the passionate, and the caffeinated.</p>
+        <button class="btn-primary" style="margin-top:8px;" onclick="showPage('shop')">Shop Our Blends</button>
+      </div>
+      <div class="about-hero-img">
+        <img src="assets\cappuccino.png" alt="Our Coffee">
+        <div class="float-badge">
+          <span class="num">∞</span>
+          <div class="label">Cups of passion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Founders -->
+  <section class="founders-section">
+    <div class="section-header">
+      <div class="section-eyebrow" style="color:var(--sky);">The people behind the pour</div>
+      <h2 class="section-title">Meet the founders</h2>
+    </div>
+    <div class="founders-grid">
+      <div class="founder-card">
+        <div class="founder-avatar">S</div>
+        <div class="founder-role">Founder</div>
+        <div class="founder-name">Seshwar</div>
+        <p class="founder-bio">The visionary behind FrothFiesta. Seshwar's obsession with the perfect espresso pull and sourcing ethics shaped the brand from day one. He believes every bean has a story worth telling.</p>
+      </div>
+      <div class="founder-card">
+        <div class="founder-avatar">ST</div>
+        <div class="founder-role">Co-Founder</div>
+        <div class="founder-name">Shivansh Tandon</div>
+        <p class="founder-bio">The creative strategist with a deep love for matcha ceremony culture. Shivansh brings the aesthetic sensibility and the business backbone that makes FrothFiesta more than just coffee.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specialties -->
+  <section class="specialties-section">
+    <div class="section-header">
+      <div class="section-eyebrow">What we do best</div>
+      <h2 class="section-title">Our specialties</h2>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-card">
+        <img src="assets\espresso.png" alt="Espresso">
+        <div class="spec-overlay">
+          <div class="spec-tag">Specialty</div>
+          <div class="spec-name">Espresso</div>
+        </div>
+      </div>
+      <div class="spec-card">
+        <img src="assets\matcha.png" alt="Matcha">
+        <div class="spec-overlay">
+          <div class="spec-tag">Specialty</div>
+          <div class="spec-name">Matcha</div>
+        </div>
+      </div>
+      <div class="spec-card">
+        <img src="assets\cold brew.png" alt="Cold Brew">
+        <div class="spec-overlay">
+          <div class="spec-tag">Specialty</div>
+          <div class="spec-name">Cold Brew & Iced</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">Froth<span style="color:var(--orange)">Fiesta</span></span>
+        <p>Premium coffee and matcha for people who take their cup seriously.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('shop')">Shop</a></li>
+          <li><a onclick="showPage('about')">About</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="mailto:frothfiesta@gmail.com">frothfiesta@gmail.com</a></li>
+          <li><a href="https://www.instagram.com" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 FrothFiesta. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ========== CONTACT PAGE ========== -->
+<div class="page" id="page-contact">
+  <div class="contact-header">
+    <h1>Let's <span>talk</span><br>coffee</h1>
+    <p>We'd love to hear from you — orders, questions, collabs, or just good vibes.</p>
+  </div>
+
+  <div class="contact-body">
+    <div class="contact-info">
+      <h2>Reach us <em>anytime,</em> we're always brewing</h2>
+
+      <div class="contact-cards">
+        <a class="contact-card" href="mailto:frothfiesta@gmail.com">
+          <div class="icon icon-email">📧</div>
+          <div class="info">
+            <div class="label">Email</div>
+            <div class="value">frothfiesta@gmail.com</div>
+          </div>
+        </a>
+        <a class="contact-card" href="https://www.instagram.com/frothfiesta" target="_blank">
+          <div class="icon icon-ig">📸</div>
+          <div class="info">
+            <div class="label">Instagram</div>
+            <div class="value">@frothfiesta</div>
+          </div>
+        </a>
+        <div class="contact-card">
+          <div class="icon icon-loc">📍</div>
+          <div class="info">
+            <div class="label">Based in</div>
+            <div class="value">India — shipping nationwide</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-placeholder" style="border-radius:20px;padding:40px;">
+        <div class="map-stat">
+          <div class="num">4</div>
+          <div class="label">Blends</div>
+        </div>
+        <div class="map-stat">
+          <div class="num">2</div>
+          <div class="label">Founders</div>
+        </div>
+        <div class="map-stat">
+          <div class="num">∞</div>
+          <div class="label">Cups served</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Send us a message</h3>
+      <div class="form-group">
+        <label>Your name</label>
+        <input type="text" placeholder="e.g. Arjun Sharma" id="f-name">
+      </div>
+      <div class="form-group">
+        <label>Email address</label>
+        <input type="email" placeholder="you@example.com" id="f-email">
+      </div>
+      <div class="form-group">
+        <label>Topic</label>
+        <select id="f-topic">
+          <option>Order inquiry</option>
+          <option>Product question</option>
+          <option>Collaboration</option>
+          <option>Feedback</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us what's on your mind..." id="f-msg"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Send Message ✦</button>
+      <div class="success-msg" id="success-msg">✓ Message sent! We'll get back to you shortly.</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">Froth<span style="color:var(--orange)">Fiesta</span></span>
+        <p>Premium coffee and matcha for people who take their cup seriously.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('shop')">Shop</a></li>
+          <li><a onclick="showPage('about')">About</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="mailto:frothfiesta@gmail.com">frothfiesta@gmail.com</a></li>
+          <li><a href="https://www.instagram.com" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 FrothFiesta. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+// ---- PAGE NAVIGATION ----
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.getElementById('nav-' + name).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ---- PRODUCTS DATA ----
+const products = [
+  {
+    id: 1,
+    name: 'The Midnight Blend',
+    desc: 'Dark roast with notes of dark chocolate & smoked walnut. Bold and unapologetic.',
+    price: 12,
+    badge: 'Bestseller',
+    category: 'coffee',
+    img: 'assets/dark rost.png'
+  },
+  {
+    id: 2,
+    name: 'Golden Hour Roast',
+    desc: 'Medium roast with caramel sweetness and a clean, bright finish. Crowd favourite.',
+    price: 16,
+    badge: 'New',
+    category: 'blend',
+    img: 'assets/golden rost.png'
+  },
+  {
+    id: 3,
+    name: 'Ceremonial Matcha',
+    desc: 'Stone-ground ceremonial grade. Vivid green, umami-forward, zero bitterness.',
+    price: 20,
+    badge: 'Premium',
+    category: 'matcha',
+    img: 'assets/ceremonial matcha.png'
+  },
+  {
+    id: 4,
+    name: 'The Origin Reserve',
+    desc: 'Single origin light roast. Floral, fruity, and endlessly complex.',
+    price: 24,
+    badge: 'Limited',
+    category: 'coffee',
+    img: 'assets/origin.png'
+  }
+];
+
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('products-grid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <div class="product-img">
+        <img src="${p.img}" alt="${p.name}">
+        <div class="product-badge">${p.badge}</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">$${p.price} <span>/ 200g</span></div>
+          <button class="add-btn" onclick="addToCart('${p.name}')">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+function addToCart(name) {
+  const toast = document.getElementById('cart-toast');
+  toast.textContent = '✓ ' + name + ' added!';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// ---- FORM SUBMIT ----
+function submitForm() {
+  const name = document.getElementById('f-name').value;
+  const email = document.getElementById('f-email').value;
+  const msg = document.getElementById('f-msg').value;
+  if (!name || !email || !msg) {
+    alert('Please fill in all fields.');
+    return;
+  }
+  document.getElementById('success-msg').classList.add('show');
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-email').value = '';
+  document.getElementById('f-msg').value = '';
+}
+
+// Init
+renderProducts();
+</script>
+</body>
+</html>
